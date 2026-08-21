@@ -2,6 +2,8 @@
 
 Orchestrated batch analytics: multi-source ingest → landing zone → PySpark transform → warehouse (dbt) → BI, with Airflow, data quality checks, and change-control docs.
 
+**GitHub:** https://github.com/vijaiswalx/production-batch-platform
+
 ```
 REST APIs + Excel reference
         ↓ extract (Python / PySpark)
@@ -24,7 +26,7 @@ Airflow: extract → transform → load → dbt → dq_check
 | Warehouse | DuckDB (local) |
 | Modeling | dbt |
 | Orchestration | Apache Airflow |
-| BI | Power BI / HTML reports |
+| BI | Power BI (marts + reporting views) |
 
 ## Sources
 
@@ -33,7 +35,7 @@ Airflow: extract → transform → load → dbt → dq_check
 | `accounts` | JSONPlaceholder `/users` | public | daily |
 | `engagement` | JSONPlaceholder `/posts` | public | daily |
 | `tasks` | JSONPlaceholder `/todos` | public | daily |
-| `geo` | REST Countries | public | daily |
+| `geo` | Countries API | public | daily |
 | `fx` | Frankfurter FX | public | daily |
 | `partner_metrics` | httpbin echo feed | API key | daily |
 | `crm_events` | httpbin echo feed | Bearer | daily |
@@ -56,7 +58,7 @@ bash scripts/run_dbt.sh
 python scripts/dq_check.py --date $(date -u +%F)
 ```
 
-## Model inventory (≥10)
+## Model inventory
 
 | Layer | Objects |
 |-------|---------|
