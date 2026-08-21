@@ -1,6 +1,6 @@
 """Airflow DAG: daily batch partition.
 
-Tasks: extract → transform → load → dbt_run → dbt_test → dq_check
+Tasks: extract → transform → load → dbt_run → dbt_test → reporting_views → dq_check
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ with DAG(
     description="Production batch platform daily partition",
     default_args=default_args,
     start_date=datetime(2026, 8, 1),
-    schedule_interval="@daily",
+    schedule="@daily",
     catchup=False,
     tags=["batch", "pbp"],
 ) as dag:
@@ -53,9 +53,13 @@ with DAG(
         task_id="dbt_test",
         bash_command=f"{PY} && export DBT_PROFILES_DIR={ROOT}/dbt && cd dbt && dbt test --target duckdb",
     )
+    reporting_views = BashOperator(
+        task_id="reporting_views",
+        bash_command=f"{PY} && python scripts/apply_reporting_views.py",
+    )
     dq_check = BashOperator(
         task_id="dq_check",
         bash_command=f"{PY} && python scripts/dq_check.py --date {run_date}",
     )
 
-    extract >> transform >> load >> dbt_run >> dbt_test >> dq_check
+    extract >> transform >> load >> dbt_run >> dbt_test >> reporting_views >> dq_check

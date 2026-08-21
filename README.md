@@ -25,7 +25,7 @@ Airflow: extract → transform → load → dbt → dq_check
 | Transform | PySpark |
 | Warehouse | DuckDB (local) |
 | Modeling | dbt |
-| Orchestration | Apache Airflow |
+| Orchestration | Apache Airflow (optional; `requirements-airflow.txt`) |
 | BI | Power BI (marts + reporting views) |
 
 ## Sources
@@ -54,7 +54,9 @@ python scripts/run_daily_partition.py --date $(date -u +%F)
 # Or step by step:
 python extractors/run_all.py --date $(date -u +%F)
 python spark/transform_daily.py --date $(date -u +%F)
+python scripts/load_curated_to_duckdb.py --date $(date -u +%F)
 bash scripts/run_dbt.sh
+python scripts/apply_reporting_views.py
 python scripts/dq_check.py --date $(date -u +%F)
 ```
 

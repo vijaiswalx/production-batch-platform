@@ -13,4 +13,4 @@ Stakeholder questions answered:
 | 7 | FX snapshot | Latest USD cross rates? |
 | 8 | Account drill-down | Posts + tasks for a single account? |
 
-Build from marts / `reporting.*` views. Export helper can be added similarly to the streaming project.
+Connect Power BI to the DuckDB marts / `reporting.*` views (`sql/views/reporting_views.sql`).

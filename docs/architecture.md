@@ -2,27 +2,27 @@
 
 ```
 Source systems (REST APIs + Excel)
-        ↓ extractors/ (Python; one PySpark path in transform)
+        ↓ extractors/ (Python; PySpark transform for engagement + joins)
 Landing: data/landing/raw/{source}/dt=YYYY-MM-DD/
         ↓ spark/transform_daily.py
 Curated: data/curated/dt=YYYY-MM-DD/
-        ↓ dbt seed/load + models
+        ↓ scripts/load_curated_to_duckdb.py
 Warehouse: staging → intermediate → marts
-        ↓
-BI dashboards
+        ↓ sql/views/reporting_views.sql
+BI (Power BI / reporting views)
         ↑
-Airflow DAG: extract → transform → load → dbt_run → dbt_test → dq_check
+Airflow DAG: extract → transform → load → dbt_run → dbt_test → reporting_views → dq_check
 ```
 
-## Investigation order (lineage)
+## Investigation order
 
-**Source → Transform → Landing → Warehouse → BI**
+**Source → Landing → Transform → Warehouse → BI**
 
 Example metric walk (task completion rate):
 
-1. BI card / view `marts.fct_task_daily`
-2. dbt model `fct_task_daily` ← `stg_tasks` + `stg_accounts`
-3. Curated parquet from Spark transform
+1. Reporting view `reporting.v_task_completion` / mart `fct_task_daily`
+2. dbt model `fct_task_daily` ← `stg_tasks` + `dim_account`
+3. Curated parquet from Spark (`data/curated/dt=…/tasks`)
 4. Landing `raw/tasks/dt=…/part-000.json`
 5. API `GET https://jsonplaceholder.typicode.com/todos`
 

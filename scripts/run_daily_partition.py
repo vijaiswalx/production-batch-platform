@@ -30,6 +30,7 @@ def main() -> int:
         run([py, str(ROOT / "scripts" / "load_curated_to_duckdb.py"), "--date", args.date])
     if not args.skip_dbt:
         run(["bash", str(ROOT / "scripts" / "run_dbt.sh")])
+        run([py, str(ROOT / "scripts" / "apply_reporting_views.py")])
         run([py, str(ROOT / "scripts" / "dq_check.py"), "--date", args.date])
     print(f"partition ready date={args.date}")
     return 0
