@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_accounts
+    columns:
+      - name: account_id
+        tests: [not_null, unique]
+  - name: stg_engagement
+    columns:
+      - name: post_id
+        tests: [not_null, unique]
+  - name: stg_tasks
+    columns:
+      - name: task_id
+        tests: [not_null, unique]
+      - name: status_code
+        tests:
+          - accepted_values:
+              values: ['OPEN', 'DONE']
+  - name: dim_account
+    columns:
+      - name: account_id
+        tests: [not_null, unique]
+  - name: fct_engagement_daily
+    columns:
+      - name: post_id
+        tests: [not_null]
+      - name: account_id
+        tests:
+          - relationships:
+              to: ref('dim_account')
+              field: account_id
+  - name: fct_task_daily
+    columns:
+      - name: account_id
+        tests: [not_null]
+      - name: completion_rate
+        tests: [not_null]

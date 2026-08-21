@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: accounts
+      - name: engagement
+      - name: tasks
+      - name: geo
+      - name: fx
+      - name: partner_metrics
+      - name: crm_events
+      - name: segment_tiers
